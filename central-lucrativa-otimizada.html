@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central da Empresária Lucrativa — Sabrina Toro</title>
+<meta name="description" content="Planilha financeira automatizada com dashboard inteligente para empresárias que querem controlar o dinheiro do negócio em 15 minutos por dia.">
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1200375994555760');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1200375994555760&ev=PageView&noscript=1"/></noscript>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:#fff;color:#1a1108;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+:root{
+  --dark:#1a1108;
+  --mid:#5c3d28;
+  --light:#9c7060;
+  --cream:#faf7f2;
+  --beige:#f0e8dc;
+  --rose:#c4896e;
+  --border:#e4d9cc;
+  --green:#2a6b45;
+  --ff:'Cormorant Garamond',serif;
+  --fb:'Jost',sans-serif;
+}
+
+/* URGENCY BAR */
+.ub{
+  background:#b91c1c;color:#fff;text-align:center;
+  padding:10px 20px;font-size:13px;font-weight:500;letter-spacing:.04em;
+  animation:pulse 2s ease-in-out infinite;
+  position:sticky;top:0;z-index:200;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.85}}
+
+/* NAV */
+nav{
+  border-bottom:1px solid var(--border);padding:16px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#fff;
+}
+.nav-logo{font-family:var(--ff);font-size:18px;font-weight:600}
+.nav-cta{
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--dark);color:#fff;padding:10px 22px;transition:opacity .2s;
+}
+.nav-cta:hover{opacity:.85}
+
+/* HERO */
+.hero{
+  max-width:960px;margin:0 auto;padding:72px 24px 80px;
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+}
+.hero-tag{
+  display:inline-block;font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--rose);margin-bottom:18px;
+}
+.hero h1{
+  font-family:var(--ff);font-size:clamp(34px,4.5vw,52px);
+  font-weight:600;line-height:1.08;color:var(--dark);margin-bottom:18px;
+}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.hero-sub{
+  font-size:16px;font-weight:300;color:var(--mid);
+  line-height:1.75;margin-bottom:10px;
+}
+.hero-proof{
+  font-size:13px;color:var(--light);margin-bottom:30px;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-proof::before{content:'★★★★★';color:var(--rose);font-size:12px;letter-spacing:2px;}
+.hero-img{
+  background:var(--beige);aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-img img{width:100%;height:100%;object-fit:cover;}
+.hero-img-fallback{
+  text-align:center;padding:32px;
+  font-family:var(--ff);font-size:16px;color:var(--light);
+}
+.hero-img-fallback strong{display:block;font-size:28px;color:var(--dark);margin-bottom:8px;}
+
+/* BTN */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--green);color:#fff;
+  font-family:var(--fb);font-size:13px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:17px 36px;transition:opacity .2s,transform .2s;
+  cursor:pointer;border:none;
+}
+.btn:hover{opacity:.9;transform:translateY(-2px)}
+.btn-full{width:100%;max-width:420px;text-align:center}
+.btn-dark{background:var(--dark)}
+
+/* STATS */
+.stats{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:44px 24px}
+.stats-inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center}
+.stat-n{font-family:var(--ff);font-size:54px;font-weight:600;color:var(--dark);line-height:1;margin-bottom:8px}
+.stat-l{font-size:11px;font-weight:400;color:var(--light);letter-spacing:.1em;text-transform:uppercase}
+
+/* DOR */
+.dor{background:var(--dark);padding:80px 24px}
+.dor-inner{max-width:720px;margin:0 auto;text-align:center}
+.dor small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:14px;display:block}
+.dor h2{font-family:var(--ff);font-size:clamp(28px,4vw,44px);font-weight:600;color:#fff;line-height:1.15;margin-bottom:20px}
+.dor p{font-size:15px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.75;max-width:580px;margin:0 auto 32px}
+
+/* BEFORE/AFTER */
+.ba{padding:80px 24px}
+.ba-inner{max-width:900px;margin:0 auto}
+.ba-head{margin-bottom:48px}
+.ba-head small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+.ba-head h2{font-family:var(--ff);font-size:clamp(28px,3.5vw,42px);font-weight:600;color:var(--dark);line-height:1.15;margin-top:10px}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border)}
+.ba-col{padding:40px 36px}
+.ba-col:first-child{border-right:1px solid var(--border)}
+.ba-col-head{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid var(--border);color:var(--light)}
+.ba-col-head.yes{color:var(--dark)}
+.ba-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.ba-list li{font-size:14px;font-weight:300;color:var(--mid);line-height:1.55;display:flex;gap:12px;align-items:flex-start}
+.ba-list li::before{content:'✗';color:var(--border);font-size:13px;font-weight:700;flex-shrink:0;margin-top:1px}
+.ba-col.yes .ba-list li{color:var(--dark)}
+.ba-col.yes .ba-list li::before{content:'✓';color:var(--green)}
+
+/* O QUE VOCÊ RECEBE */
+.recebe{background:var(--cream);padding:80px 24px}
+.recebe-inner{max-width:900px;margin:0 auto}
+.sec-tag{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:10px;display:block}
+.sec-h{font-family:var(--ff);font-size:clamp(28px,3.5vw,42px);font-weight:600;color:var(--dark);line-height:1.15;margin-bottom:14px}
+.sec-sub{font-size:15px;font-weight:300;color:var(--mid);line-height:1.75;margin-bottom:52px;max-width:560px}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border)}
+.rec-card{padding:34px 28px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:#fff}
+.rec-card:nth-child(3n){border-right:none}
+.rec-card:nth-child(n+4){border-bottom:none}
+.rec-icon{font-size:26px;margin-bottom:14px;display:block}
+.rec-label{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:10px;display:block}
+.rec-title{font-family:var(--ff);font-size:20px;font-weight:600;color:var(--dark);margin-bottom:8px;line-height:1.2}
+.rec-desc{font-size:13px;font-weight:300;color:var(--mid);line-height:1.6}
+.rec-card.bonus{background:var(--beige)}
+.rec-card.bonus .rec-label{color:var(--dark)}
+
+/* DEPOIMENTOS */
+.testi{padding:80px 24px}
+.testi-inner{max-width:900px;margin:0 auto}
+.testi-head{margin-bottom:48px}
+.testi-head small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--light)}
+.testi-head h2{font-family:var(--ff);font-size:clamp(26px,3.5vw,40px);font-weight:600;color:var(--dark);line-height:1.2;margin-top:10px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{border:1px solid var(--border);padding:28px 22px}
+.testi-stars{color:var(--rose);font-size:12px;letter-spacing:2px;margin-bottom:12px}
+.testi-q{font-family:var(--ff);font-size:17px;font-style:italic;color:var(--dark);line-height:1.6;margin-bottom:16px}
+.testi-name{font-size:13px;font-weight:500;color:var(--dark)}
+.testi-role{font-size:11px;color:var(--light);margin-top:2px}
+
+/* PARA QUEM */
+.pq{background:var(--cream);padding:80px 24px}
+.pq-inner{max-width:900px;margin:0 auto}
+.pq-head{margin-bottom:48px}
+.pq-head h2{font-family:var(--ff);font-size:clamp(28px,3.5vw,42px);font-weight:600;color:var(--dark);line-height:1.15}
+.pq-head p{font-size:15px;font-weight:300;color:var(--mid);line-height:1.7;margin-top:12px;max-width:560px}
+.pq-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border)}
+.pq-col{padding:40px 36px}
+.pq-col:first-child{border-right:1px solid var(--border)}
+.pq-col-head{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid var(--border)}
+.pq-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.pq-list li{font-size:14px;font-weight:300;color:var(--mid);line-height:1.55;display:flex;gap:12px;align-items:flex-start}
+.pq-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px}
+.pq-col.nao .pq-list li::before{content:'✗';color:var(--border)}
+
+/* PRICING */
+.pricing{padding:80px 24px;text-align:center}
+.pricing-inner{max-width:580px;margin:0 auto}
+.pricing-tag{display:inline-block;background:var(--rose);color:#fff;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 18px;margin-bottom:28px}
+.pricing h2{font-family:var(--ff);font-size:clamp(24px,3.5vw,36px);font-weight:600;color:var(--dark);line-height:1.2;margin-bottom:32px}
+.pricing-list{list-style:none;text-align:left;max-width:400px;margin:0 auto 32px;display:flex;flex-direction:column;gap:10px}
+.pricing-list li{font-size:14px;font-weight:300;color:var(--mid);display:flex;gap:10px;align-items:center}
+.pricing-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+.pricing-hr{border:none;border-top:1px solid var(--border);margin:32px 0}
+.price-de{font-size:14px;color:var(--light);text-decoration:line-through;margin-bottom:6px}
+.price-stack{font-size:13px;color:var(--mid);margin-bottom:8px}
+.price-install{font-family:var(--ff);font-size:54px;font-weight:600;color:var(--dark);line-height:1;margin-bottom:4px}
+.price-install small{font-size:20px;font-weight:300}
+.price-ou{font-size:13px;color:var(--light);margin:10px 0}
+.price-avista{font-family:var(--ff);font-size:28px;font-weight:600;color:var(--dark);margin-bottom:28px}
+.pricing-note{font-size:12px;color:var(--light);margin-top:14px}
+
+/* GARANTIA */
+.garantia{background:var(--cream);padding:64px 24px}
+.garantia-inner{max-width:640px;margin:0 auto;display:flex;gap:32px;align-items:flex-start;border:1px solid var(--border);padding:44px;background:#fff}
+.garantia-seal{width:92px;height:92px;border-radius:50%;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;color:#d4ae78}
+.seal-n{font-family:var(--ff);font-size:30px;font-weight:600;line-height:1}
+.seal-t{font-size:8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-family:var(--fb);text-align:center;line-height:1.4}
+.garantia-text h3{font-family:var(--ff);font-size:24px;font-weight:600;color:var(--dark);margin-bottom:10px}
+.garantia-text p{font-size:14px;font-weight:300;color:var(--mid);line-height:1.72}
+
+/* FAQ */
+.faq{padding:80px 24px}
+.faq-inner{max-width:680px;margin:0 auto}
+.faq-head{margin-bottom:44px}
+.faq-head h2{font-family:var(--ff);font-size:clamp(28px,3.5vw,40px);font-weight:600;color:var(--dark);line-height:1.15}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{padding:20px 0;cursor:pointer;font-family:var(--ff);font-size:18px;font-weight:500;color:var(--dark);display:flex;justify-content:space-between;align-items:center;gap:16px;user-select:none;transition:color .2s}
+.faq-q:hover{color:var(--rose)}
+.faq-ic{width:22px;height:22px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--light);flex-shrink:0;transition:transform .3s,border-color .2s;font-family:var(--fb)}
+.faq-item.open .faq-ic{transform:rotate(45deg);border-color:var(--rose);color:var(--rose)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a-in{padding-bottom:20px;font-size:14px;font-weight:300;color:var(--mid);line-height:1.72}
+
+/* FINAL CTA */
+.fcta{background:var(--dark);padding:80px 24px;text-align:center}
+.fcta h2{font-family:var(--ff);font-size:clamp(30px,4vw,48px);font-weight:600;color:#fff;line-height:1.12;margin-bottom:14px}
+.fcta h2 em{font-style:italic;color:var(--rose)}
+.fcta p{font-size:15px;font-weight:300;color:rgba(255,255,255,.6);margin-bottom:36px;line-height:1.7}
+.fcta-note{font-size:12px;color:rgba(255,255,255,.3);margin-top:16px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:28px 24px;text-align:center}
+footer p{font-size:12px;color:var(--light);font-weight:300}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+  nav{padding:14px 20px}.nav-cta{display:none}
+  .hero{grid-template-columns:1fr;gap:40px;padding:40px 20px 60px}
+  .hero-img{aspect-ratio:4/3}
+  .stats-inner{grid-template-columns:1fr;gap:24px}
+  .ba-grid,.pq-grid{grid-template-columns:1fr}
+  .ba-col:first-child,.pq-col:first-child{border-right:none;border-bottom:1px solid var(--border)}
+  .rec-grid{grid-template-columns:1fr}
+  .rec-card{border-right:none!important}
+  .testi-grid{grid-template-columns:1fr}
+  .garantia-inner{flex-direction:column;align-items:center;text-align:center;padding:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- URGENCY BAR -->
+<div class="ub">
+  🔥 ACESSO LIBERADO · <span id="day"></span>, <span id="date"></span> — Oferta por tempo limitado
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sabrina Toro</div>
+  <a href="#checkout" class="nav-cta">Quero Acesso</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="reveal">
+    <span class="hero-tag">Central da Empresária Lucrativa</span>
+    <h1>Chega de ver o dinheiro do negócio <em>sumir sem explicação.</em></h1>
+    <p class="hero-sub">Planilha financeira automatizada com dashboard inteligente para você ter clareza total do seu negócio em apenas 15 minutos por dia — mesmo que nunca tenha mexido com finanças.</p>
+    <div class="hero-proof">+60 empresárias já aplicaram</div>
+    <a href="#checkout" class="btn btn-full" onclick="fbq('track','InitiateCheckout')">QUERO TER O CONTROLE DO MEU NEGÓCIO</a>
+    <p style="font-size:12px;color:var(--light);margin-top:12px">🔒 Garantia de 7 dias · Acesso imediato após o pagamento</p>
+  </div>
+  <div class="hero-img reveal">
+    <div class="hero-img-fallback">
+      <strong>Central Lucrativa</strong>
+      Sua imagem do produto aqui
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats reveal">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-n">+60</div>
+      <div class="stat-l">Empresárias usando</div>
+    </div>
+    <div>
+      <div class="stat-n">15min</div>
+      <div class="stat-l">Por dia é suficiente</div>
+    </div>
+    <div>
+      <div class="stat-n">7d</div>
+      <div class="stat-l">Garantia total</div>
+    </div>
+  </div>
+</div>
+
+<!-- DOR -->
+<section class="dor">
+  <div class="dor-inner reveal">
+    <small>Você está passando por isso?</small>
+    <h2>Você está deixando dinheiro escapar toda vez que suas finanças estão fora de controle.</h2>
+    <p>Eu sei que você já cansou de se sentir perdida com suas finanças e de ver o dinheiro do negócio sumir sem explicação. Misturando conta pessoal e empresarial. Sem saber se o negócio dá lucro de verdade. Tomando decisões no escuro. Isso acontece porque você não tem as ferramentas certas — e não porque você é ruim em números.</p>
+    <a href="#checkout" class="btn" onclick="fbq('track','InitiateCheckout')">QUERO RESOLVER ISSO AGORA</a>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="ba">
+  <div class="ba-inner">
+    <div class="ba-head reveal">
+      <small>A diferença na prática</small>
+      <h2>O que muda quando você tem controle financeiro de verdade</h2>
+    </div>
+    <div class="ba-grid reveal">
+      <div class="ba-col">
+        <div class="ba-col-head">SEM A CENTRAL</div>
+        <ul class="ba-list">
+          <li>Dinheiro sumindo sem você saber para onde vai</li>
+          <li>Conta pessoal e empresarial misturadas</li>
+          <li>Sem saber se o negócio está dando lucro de verdade</li>
+          <li>Precificando no chute e perdendo margem</li>
+          <li>Tomando decisões sem dados, no feeling</li>
+          <li>Fim do mês chegando e o caixa no vermelho</li>
+        </ul>
+      </div>
+      <div class="ba-col yes">
+        <div class="ba-col-head yes">COM A CENTRAL</div>
+        <ul class="ba-list">
+          <li>Visão clara de onde cada real entra e sai</li>
+          <li>Finanças pessoais e empresariais separadas e organizadas</li>
+          <li>Dashboard automático mostrando sua lucratividade real</li>
+          <li>Precificação correta com o agente de IA incluído</li>
+          <li>Decisões baseadas em números, não em feeling</li>
+          <li>15 minutos por dia para manter tudo organizado</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ RECEBE -->
+<section class="recebe">
+  <div class="recebe-inner">
+    <div class="reveal">
+      <span class="sec-tag">O que você acessa</span>
+      <h2 class="sec-h">Tudo que você precisa para ter um negócio lucrativo e organizado</h2>
+      <p class="sec-sub">Sem depender de sistemas caros. Sem precisar entender de Excel. Direto ao ponto para aplicar hoje mesmo.</p>
+    </div>
+    <div class="rec-grid reveal">
+      <div class="rec-card">
+        <span class="rec-icon">📊</span>
+        <span class="rec-label">Principal</span>
+        <div class="rec-title">Sistema Automatizado</div>
+        <p class="rec-desc">Planilha financeira com dashboard inteligente. Em uma única tela você visualiza todo o financeiro do negócio — sem complicações.</p>
+      </div>
+      <div class="rec-card">
+        <span class="rec-icon">🎥</span>
+        <span class="rec-label">Incluído</span>
+        <div class="rec-title">Aulas Gravadas</div>
+        <p class="rec-desc">Sem enrolação, direto ao ponto. Você aprende a usar o sistema e a entender suas finanças de forma estratégica.</p>
+      </div>
+      <div class="rec-card">
+        <span class="rec-icon">✅</span>
+        <span class="rec-label">Incluído</span>
+        <div class="rec-title">Checklist de Implementação</div>
+        <p class="rec-desc">Passo a passo prático para você não ficar perdida e saber exatamente por onde começar desde o primeiro dia de acesso.</p>
+      </div>
+      <div class="rec-card bonus">
+        <span class="rec-icon">🤖</span>
+        <span class="rec-label">Bônus exclusivo</span>
+        <div class="rec-title">Agente IA de Precificação</div>
+        <p class="rec-desc">Chega de precificar no chute. Com o agente de IA você descobre o preço certo para seus produtos e serviços sem erro.</p>
+      </div>
+      <div class="rec-card bonus">
+        <span class="rec-icon">💳</span>
+        <span class="rec-label">Bônus exclusivo</span>
+        <div class="rec-title">Dashboard Controle Pessoal</div>
+        <p class="rec-desc">Porque a saúde financeira da empresária começa nas finanças pessoais. Resolva os dois de uma vez.</p>
+      </div>
+      <div class="rec-card bonus">
+        <span class="rec-icon">💬</span>
+        <span class="rec-label">Bônus exclusivo</span>
+        <div class="rec-title">Área de Membros</div>
+        <p class="rec-desc">Acesse a comunidade, tire dúvidas e interaja com outras empresárias que estão no mesmo caminho que você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testi">
+  <div class="testi-inner">
+    <div class="testi-head reveal">
+      <small>Resultados reais</small>
+      <h2>O que dizem as empresárias que já aplicaram</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-q">"Antes eu não sabia se meu negócio estava dando lucro. Agora vejo tudo em uma tela e consigo tomar decisões com segurança."</p>
+        <div class="testi-name">Ana</div>
+        <div class="testi-role">Empresária · Sem experiência em Excel</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-q">"Adotei na minha loja e fiquei encantada. O controle ficou mais preciso, os gastos foram reduzidos e a gestão ganhou mais eficiência."</p>
+        <div class="testi-name">Alaine</div>
+        <div class="testi-role">Empresária · Varejo</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-q">"Em 15 minutos por dia consigo ter clareza total do meu financeiro. Não precisei entender de Excel para usar — é tudo automático."</p>
+        <div class="testi-name">Sua depoente aqui</div>
+        <div class="testi-role">Substitua por depoimento real</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="pq">
+  <div class="pq-inner">
+    <div class="pq-head reveal">
+      <h2>A Central é para quem quer ter um negócio organizado e lucrativo de verdade.</h2>
+      <p>Para quem entende que controle financeiro não é complicação — é liberdade.</p>
+    </div>
+    <div class="pq-grid reveal">
+      <div class="pq-col">
+        <div class="pq-col-head">É PARA VOCÊ SE</div>
+        <ul class="pq-list">
+          <li>Quer saber para onde vai cada real do negócio</li>
+          <li>Está cansada de misturar conta pessoal e empresarial</li>
+          <li>Quer precificar certo e parar de trabalhar no prejuízo</li>
+          <li>Está começando e quer já ter um controle profissional</li>
+          <li>Não quer depender de sistemas caros e complicados</li>
+        </ul>
+      </div>
+      <div class="pq-col nao">
+        <div class="pq-col-head">NÃO É PARA VOCÊ SE</div>
+        <ul class="pq-list">
+          <li>Quer resultado sem aplicar o método</li>
+          <li>Não está disposta a dedicar 15 minutos por dia</li>
+          <li>Busca solução mágica sem comprometimento</li>
+          <li>Não valoriza organização como diferencial do negócio</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="checkout">
+  <div class="pricing-inner reveal">
+    <span class="pricing-tag">Oferta especial · Acesso imediato</span>
+    <h2>Você pode ter clareza financeira total no seu negócio pelo investimento de:</h2>
+    <ul class="pricing-list">
+      <li>Sistema financeiro automatizado com dashboard</li>
+      <li>Aulas gravadas direto ao ponto</li>
+      <li>Checklist de implementação passo a passo</li>
+      <li>Bônus: Agente IA de Precificação</li>
+      <li>Bônus: Dashboard de controle pessoal</li>
+      <li>Bônus: Área de membros exclusiva</li>
+    </ul>
+    <div class="pricing-hr"></div>
+    <div class="price-de">Valor total dos itens: R$998,00</div>
+    <div class="price-stack">Hoje, tudo isso por apenas:</div>
+    <div class="price-install"><small>12x de </small>R$10,03</div>
+    <div class="price-ou">ou</div>
+    <div class="price-avista">R$ 97 à vista com desconto</div>
+    <a href="https://pay.kiwify.com.br/P9AGtLC" class="btn btn-full" style="display:inline-flex;max-width:400px" onclick="fbq('track','Purchase',{value:97,currency:'BRL'})">QUERO TER O CONTROLE DO MEU NEGÓCIO</a>
+    <p class="pricing-note">🔒 Pagamento seguro · Acesso imediato · Garantia de 7 dias</p>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="garantia">
+  <div class="garantia-inner reveal">
+    <div class="garantia-seal">
+      <div class="seal-n">7</div>
+      <div class="seal-t">dias de<br>garantia</div>
+    </div>
+    <div class="garantia-text">
+      <h3>Satisfação garantida ou seu dinheiro de volta</h3>
+      <p>Você tem 7 dias para aplicar o conteúdo. Se ainda achar que ele não faz sentido para o seu negócio, basta enviar um pedido para minha equipe e reembolsaremos 100% do valor pago. Sem perguntas, sem burocracia. Eu confio no que entrego.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="faq-head reveal">
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item">
+        <div class="faq-q">Como recebo acesso após a compra?<span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-in">Imediatamente após a confirmação do pagamento você recebe um e-mail com o link de acesso. Tudo na área de membros, disponível 24h.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Preciso saber usar Excel para usar a planilha?<span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-in">Não. A planilha é automatizada — você só preenche os dados e ela calcula e monta o dashboard sozinha. As aulas ensinam tudo no passo a passo.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Funciona para qualquer tipo de negócio?<span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-in">Sim. A Central funciona para qualquer nicho — produtos físicos, serviços, digital, varejo. Se você tem um negócio e quer controlar o financeiro, ela é para você.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Funciona para quem está começando?<span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-in">Especialmente para quem está começando. Você já estrutura o financeiro certo desde o início, sem precisar corrigir erros depois.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">E se eu não gostar?<span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-in">Você tem 7 dias de garantia total. Se por qualquer motivo não for o que esperava, devolvemos 100% do valor sem nenhuma pergunta.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="fcta reveal">
+  <h2>Seu negócio merece ter <em>clareza financeira de verdade.</em></h2>
+  <p>Sistema automatizado, aulas práticas e bônus exclusivos — tudo para você ter o controle do seu dinheiro em 15 minutos por dia.</p>
+  <a href="https://pay.kiwify.com.br/P9AGtLC" class="btn" style="max-width:420px;display:inline-flex" onclick="fbq('track','InitiateCheckout')">QUERO TER O CONTROLE DO MEU NEGÓCIO</a>
+  <p class="fcta-note">🔒 Garantia de 7 dias · Pagamento seguro · Acesso imediato</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 Sabrina Toro · CNPJ: 27.677.059/0001-75 · Todos os direitos reservados</p>
+</footer>
+
+<script>
+// DATA DINÂMICA
+const DAYS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const MONTHS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const now=new Date();
+document.getElementById('day').textContent=DAYS[now.getDay()];
+document.getElementById('date').textContent=now.getDate()+' de '+MONTHS[now.getMonth()]+'. de '+now.getFullYear();
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const it=q.parentElement,op=it.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!op)it.classList.add('open');
+  });
+});
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
